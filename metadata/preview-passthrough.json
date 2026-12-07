@@ -1,0 +1,9 @@
+{
+  "$schema": "../icon.schema.json",
+  "categories": [
+    "development"
+  ],
+  "sizes": [
+    16
+  ]
+}

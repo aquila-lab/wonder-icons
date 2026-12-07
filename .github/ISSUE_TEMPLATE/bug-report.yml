@@ -1,0 +1,39 @@
+name: Bug report
+description: An icon looks wrong, or a package doesn't work as documented.
+labels: [bug]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - '@wonder/icons-react'
+        - '@wonder/icons (path data)'
+        - '@wonder/icons (SVG files)'
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what you expected
+      description: For a drawing problem, name the icon and the size, and attach a screenshot.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How to reproduce
+      description: The smallest code that shows it, or a link to a sandbox.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Framework and bundler with versions, browser.
+      placeholder: React version, bundler and browser, with versions

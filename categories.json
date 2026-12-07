@@ -1,0 +1,15 @@
+{
+  "actions": { "title": "Actions", "description": "Add, remove, copy, share, search and other commands." },
+  "arrows": { "title": "Arrows", "description": "Arrows, chevrons and expand or collapse." },
+  "communication": { "title": "People & communication", "description": "Accounts, teams, chat, comments, mail and notifications." },
+  "design-tools": { "title": "Design tools", "description": "Canvas tools, layers, components, shapes and transforms." },
+  "development": { "title": "Code & AI", "description": "Code, git, terminals, previews and AI agents." },
+  "devices": { "title": "Devices & keys", "description": "Devices, connectivity, browsers and keyboard keys." },
+  "interface": { "title": "Interface", "description": "Panels, views, settings and appearance." },
+  "layout": { "title": "Layout & sizing", "description": "Alignment, flex and auto layout, spacing, padding, margins and sizes." },
+  "media": { "title": "Media", "description": "Playback controls." },
+  "objects": { "title": "Files & objects", "description": "Files, folders, images and everyday objects." },
+  "status": { "title": "Status", "description": "States, alerts, progress and badges." },
+  "style": { "title": "Fill, stroke & effects", "description": "Fills, gradients, borders, corner radius, shadows and filters." },
+  "text": { "title": "Text", "description": "Typography, text alignment and decoration." }
+}

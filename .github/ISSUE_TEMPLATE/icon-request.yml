@@ -1,0 +1,32 @@
+name: Icon request
+description: Ask for an icon the set doesn't have yet.
+title: 'Icon request: '
+labels: [icon request]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Lowercase words joined by hyphens, naming what the icon shows (not where it's used).
+      placeholder: calendar-plus
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What it's for
+      description: Where you would use it and what it should say to people.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links or screenshots of similar icons, if you have any.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the existing icons, including their tags, and none fits.
+          required: true

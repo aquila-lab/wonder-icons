@@ -1,0 +1,39 @@
+{
+  "name": "@wonder/icons",
+  "version": "0.1.0",
+  "description": "Wonder's icons as plain SVG files and framework-free path data, each drawn separately for 16, 20 and 24px.",
+  "license": "MIT",
+  "author": "Aquila Labs, Inc. (Wonder)",
+  "homepage": "https://github.com/aquila-lab/wonder-icons#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aquila-lab/wonder-icons.git",
+    "directory": "packages/icons"
+  },
+  "bugs": "https://github.com/aquila-lab/wonder-icons/issues",
+  "keywords": [
+    "icons",
+    "svg",
+    "wonder",
+    "pixel-perfect",
+    "design-system"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./icons.json": "./dist/icons.json",
+    "./icons/*": "./icons/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "icons"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

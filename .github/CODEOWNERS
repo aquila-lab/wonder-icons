@@ -1,0 +1,7 @@
+# Everything needs a maintainer's review.
+*                  @Riphal
+
+# Drawings, their metadata and the categories also need a designer's review.
+/icons/            @stallboerger
+/metadata/         @stallboerger
+/categories.json   @stallboerger

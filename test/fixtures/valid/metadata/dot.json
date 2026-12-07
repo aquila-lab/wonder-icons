@@ -1,0 +1,8 @@
+{
+  "categories": ["shapes"],
+  "tags": ["point"],
+  "aliases": [
+    { "name": "old-dot", "deprecated": true, "reason": "Renamed to dot." },
+    { "name": "spot" }
+  ]
+}

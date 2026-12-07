@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aquila-lab/wonder-icons/blob/master/icon.schema.json",
+  "title": "Wonder icon metadata",
+  "description": "metadata/<name>.json: how an icon is found, grouped and renamed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["categories"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "categories": {
+      "description": "Keys of categories.json, the first one being the main category.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" }
+    },
+    "tags": {
+      "description": "Other words people search for, lowercase. Leave out words already in the name.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+( [a-z0-9]+)*$" }
+    },
+    "sizes": {
+      "description": "Only for an icon not drawn at all of 16, 20 and 24: exactly the sizes it is drawn at.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": [12, 16, 20, 24] }
+    },
+    "aliases": {
+      "description": "Other names this icon is exported under, usually its names before a rename.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+          "deprecated": { "description": "The alias still works but warns; remove it in the next major version.", "type": "boolean" },
+          "reason": { "description": "Shown in the deprecation warning.", "type": "string", "minLength": 1 }
+        },
+        "if": { "required": ["deprecated"], "properties": { "deprecated": { "const": true } } },
+        "then": { "required": ["reason"] }
+      }
+    }
+  }
+}
