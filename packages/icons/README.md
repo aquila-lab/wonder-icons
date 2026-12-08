@@ -1,12 +1,12 @@
-# @wonder/icons
+# @aquila-lab/wonder-icons
 
-Wonder's 342 interface icons as SVG files and framework-free path data. Each icon is drawn separately at 16, 20 and 24px instead of scaled.
+Wonder's 328 interface icons as SVG files and framework-free path data. Each icon is drawn separately at 16, 20 and 24px instead of scaled.
 
 ```sh
-npm install @wonder/icons
+npm install @aquila-lab/wonder-icons
 ```
 
-- SVG files: `@wonder/icons/icons/<size>/<name>.svg`
+- SVG files: `@aquila-lab/wonder-icons/icons/<size>/<name>.svg`
 - Path data: `getIconNode('plus', 16)` returns `{ size, nodes }`, with the closest drawing for any size.
 
 Docs, the full icon preview and the React package: [github.com/aquila-lab/wonder-icons](https://github.com/aquila-lab/wonder-icons).

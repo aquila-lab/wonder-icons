@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Fixes go into the latest release of `@wonder/icons` and `@wonder/icons-react`.
+Fixes go into the latest release of `@aquila-lab/wonder-icons` and `@aquila-lab/wonder-icons-react`.
 
 ## Reporting a problem
 
