@@ -8,7 +8,7 @@ Use the Node version in `.nvmrc` (24), then:
 
 ```sh
 npm ci
-npm run check   # check the sources, build both packages, test, lint the packages
+npm run check   # check the sources, build every package, test, lint the packages
 ```
 
 ## Adding or changing an icon
@@ -60,20 +60,20 @@ Removing an export breaks people's imports, and `npm test` fails when one disapp
    "aliases": [{ "name": "old-name", "deprecated": true, "reason": "Renamed to new-name." }]
    ```
 
-   The React package then exports `OldName` as the new icon, marked deprecated so editors show the reason.
+   The framework packages then export `OldName` as the new icon, marked deprecated so editors show the reason.
 3. Remove the alias only in a major version.
 
 ## Releasing
 
 Releases run from [`.github/workflows/release.yml`](.github/workflows/release.yml):
 
-1. Changesets merged into `master` open or update a **Version Packages** pull request, which bumps both packages to one shared version and writes the changelogs.
+1. Changesets merged into `master` open or update a **Version Packages** pull request, which bumps every package to one shared version and writes the changelogs.
 2. Merging that pull request publishes the new versions to npm through [trusted publishing](https://docs.npmjs.com/trusted-publishers). No npm token is stored, and npm attaches provenance to every release.
 
 Before the first release, someone with access to the `wonder-design` npm organisation, which owns the `@wonder-design` scope, sets it up once:
 
 1. **Make the repository public.** npm only generates provenance for public repositories.
-2. **Publish 0.1.0 by hand**, because a trusted publisher is configured on an existing package: run `npm run build`, then `npm publish --access public` in `packages/icons` and in `packages/icons-react`.
+2. **Publish 0.1.0 by hand**, because a trusted publisher is configured on an existing package: run `npm run build`, then `npm publish --access public` in each of the five folders under `packages/`: `icons`, `icons-react`, `icons-vue`, `icons-svelte` and `icons-solid`.
 3. **Connect each package on npmjs.com** under *Settings → Trusted publishing → GitHub Actions*:
    - GitHub organisation `aquila-lab`, repository `wonder-icons`, workflow `release.yml`, environment `npm`;
    - allow `npm publish` (new connections only allow staged publishing by default);

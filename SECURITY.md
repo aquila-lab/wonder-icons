@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Fixes go into the latest release of `@wonder-design/icons` and `@wonder-design/icons-react`.
+Fixes go into the latest release of every `@wonder-design/icons*` package.
 
 ## Reporting a problem
 

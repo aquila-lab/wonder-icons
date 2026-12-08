@@ -7,6 +7,8 @@
 //
 //   node scripts/build.mjs                  build the repository
 //   node scripts/build.mjs <source> <out>   build other sources into <out> (tests)
+//
+// One package per framework (React, Vue, Solid, Svelte), all from the same drawings.
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -19,9 +21,14 @@ const SOURCE = resolve(process.argv[2] ?? REPO)
 const OUT = resolve(process.argv[3] ?? REPO)
 
 const CORE_PKG = join(OUT, 'packages', 'icons')
-const REACT_PKG = join(OUT, 'packages', 'icons-react')
 const CORE_SRC = join(REPO, 'packages', 'icons', 'src')
-const REACT_SRC = join(REPO, 'packages', 'icons-react', 'src')
+const pkg = folder => ({ dir: join(OUT, 'packages', folder), src: join(REPO, 'packages', folder, 'src') })
+const REACT = pkg('icons-react')
+const VUE = pkg('icons-vue')
+const SOLID = pkg('icons-solid')
+const SVELTE = pkg('icons-svelte')
+// Names the framework packages export besides the icons.
+const RESERVED = new Set(['WonderIcon'])
 
 const SIZES = [16, 20, 24]
 const REQUIRED_SIZES = [16, 20, 24]
@@ -272,20 +279,41 @@ function reactNodes(drawings) {
   )
 }
 
-function buildReact(icons, { metadata }) {
-  const dist = join(REACT_PKG, 'dist')
+// Every component name the framework packages export, checked once for clashes.
+function componentsOf(icons, { metadata }) {
+  const owners = new Map()
+  const claim = (component, owner) => {
+    const path = join(SOURCE, 'metadata', `${owner}.json`)
+    if (owners.has(component)) report(path, `component name ${component} clashes with ${owners.get(component)}`)
+    if (RESERVED.has(`${component}Icon`)) report(path, `component name ${component}Icon is reserved by the packages`)
+    owners.set(component, owner)
+  }
+
+  const list = [...icons].map(([name, icon]) => {
+    const component = pascalCase(name)
+    claim(component, name)
+    return { name, component, nodes: icon.nodes }
+  })
+  const aliases = aliasesOf(metadata).map(alias => {
+    const component = pascalCase(alias.name)
+    claim(component, alias.target)
+    return { name: alias.name, component, target: alias.target, targetComponent: pascalCase(alias.target), doc: deprecationDoc(alias) }
+  })
+  return { list, aliases }
+}
+
+// React, Vue and Solid: each icon is a module calling the package's
+// createWonderIcon with its drawings, and an alias re-exports its target.
+function buildComponentPackage({ dir, src }, { list, aliases }, toNodes = nodes => nodes) {
+  const dist = join(dir, 'dist')
   rmSync(dist, { recursive: true, force: true })
 
   const nearest = readFileSync(join(CORE_SRC, 'nearest-icon-size.js'), 'utf8')
-  const factory = readFileSync(join(REACT_SRC, 'create-wonder-icon.js'), 'utf8')
-  writeFile(join(dist, 'create-wonder-icon.js'), factory.replace("import { nearestIconSize } from './nearest-icon-size.js'\n", nearest))
-  cpSync(join(REACT_SRC, 'types.d.ts'), join(dist, 'types.d.ts'))
-
-  const components = new Map()
-  const claim = (component, owner) => {
-    if (components.has(component)) report(join(SOURCE, 'metadata', `${owner}.json`), `component name ${component} clashes with ${components.get(component)}`)
-    components.set(component, owner)
-  }
+  const factory = readFileSync(join(src, 'create-wonder-icon.js'), 'utf8')
+  const importLine = "import { nearestIconSize } from './nearest-icon-size.js'\n"
+  if (!factory.includes(importLine)) throw new Error(`${relative(REPO, src)}/create-wonder-icon.js must import nearestIconSize from './nearest-icon-size.js'`)
+  writeFile(join(dist, 'create-wonder-icon.js'), factory.replace(importLine, nearest))
+  cpSync(join(src, 'types.d.ts'), join(dist, 'types.d.ts'))
 
   const indexJs = ["export { createWonderIcon } from './create-wonder-icon.js'"]
   const indexDts = [
@@ -295,14 +323,12 @@ function buildReact(icons, { metadata }) {
     ''
   ]
 
-  for (const [name, icon] of icons) {
-    const component = pascalCase(name)
-    claim(component, name)
+  for (const { name, component, nodes } of list) {
     writeFile(
       join(dist, 'icons', `${name}.js`),
       `import { createWonderIcon } from '../create-wonder-icon.js'
 
-export const ${component} = /* @__PURE__ */ createWonderIcon(${json(component)}, ${json(reactNodes(icon.nodes))})
+export const ${component} = /* @__PURE__ */ createWonderIcon(${json(component)}, ${json(toNodes(nodes))})
 export { ${component} as ${component}Icon }
 export default ${component}
 `
@@ -320,14 +346,13 @@ export default ${component}
     indexDts.push(`export declare const ${component}: WonderIcon`, `export declare const ${component}Icon: WonderIcon`)
   }
 
-  for (const alias of aliasesOf(metadata)) {
-    const component = pascalCase(alias.name)
-    const target = pascalCase(alias.target)
-    const doc = deprecationDoc(alias)
-    claim(component, alias.target)
-    writeFile(join(dist, 'icons', `${alias.name}.js`), `export { ${target} as ${component}, ${target} as ${component}Icon, ${target} as default } from './${alias.target}.js'\n`)
+  for (const { name, component, target, targetComponent, doc } of aliases) {
     writeFile(
-      join(dist, 'icons', `${alias.name}.d.ts`),
+      join(dist, 'icons', `${name}.js`),
+      `export { ${targetComponent} as ${component}, ${targetComponent} as ${component}Icon, ${targetComponent} as default } from './${target}.js'\n`
+    )
+    writeFile(
+      join(dist, 'icons', `${name}.d.ts`),
       `import type { WonderIcon } from '../types.js'
 
 ${doc}export declare const ${component}: WonderIcon
@@ -336,8 +361,69 @@ ${doc}declare const _default: WonderIcon
 export default _default
 `
     )
-    indexJs.push(`export { ${target} as ${component}, ${target} as ${component}Icon } from './icons/${alias.target}.js'`)
+    indexJs.push(`export { ${targetComponent} as ${component}, ${targetComponent} as ${component}Icon } from './icons/${target}.js'`)
     indexDts.push(`${doc}export declare const ${component}: WonderIcon`, `${doc}export declare const ${component}Icon: WonderIcon`)
+  }
+
+  writeFile(join(dist, 'index.js'), `${indexJs.join('\n')}\n`)
+  writeFile(join(dist, 'index.d.ts'), `${indexDts.join('\n')}\n`)
+}
+
+// Svelte packages ship .svelte source that the app's bundler compiles: each
+// icon is a small component passing its drawings to the shared Icon.svelte.
+function buildSvelte({ dir, src }, { list, aliases }) {
+  const dist = join(dir, 'dist')
+  rmSync(dist, { recursive: true, force: true })
+  cpSync(join(CORE_SRC, 'nearest-icon-size.js'), join(dist, 'nearest-icon-size.js'))
+  cpSync(join(src, 'Icon.svelte'), join(dist, 'Icon.svelte'))
+  cpSync(join(src, 'types.d.ts'), join(dist, 'types.d.ts'))
+
+  const indexJs = ["export { default as WonderIcon } from './Icon.svelte'"]
+  const indexDts = [
+    "export type { IconComponent, IconNode, WonderIconProps } from './types.js'",
+    "export { WonderIcon } from './types.js'",
+    "import type { IconComponent } from './types.js'",
+    ''
+  ]
+  const declaration = (doc = '') => `import type { IconComponent } from '../types.js'
+
+${doc}declare const component: IconComponent
+export default component
+`
+
+  for (const { name, component, nodes } of list) {
+    writeFile(
+      join(dist, 'icons', `${name}.svelte`),
+      `<script>
+  import WonderIcon from '../Icon.svelte'
+
+  const drawings = ${json(nodes)}
+  let props = $props()
+</script>
+
+<WonderIcon {drawings} {...props} />
+`
+    )
+    writeFile(join(dist, 'icons', `${name}.svelte.d.ts`), declaration())
+    indexJs.push(`export { default as ${component}, default as ${component}Icon } from './icons/${name}.svelte'`)
+    indexDts.push(`export declare const ${component}: IconComponent`, `export declare const ${component}Icon: IconComponent`)
+  }
+
+  for (const { name, component, target, doc } of aliases) {
+    writeFile(
+      join(dist, 'icons', `${name}.svelte`),
+      `<script>
+  import Target from './${target}.svelte'
+
+  let props = $props()
+</script>
+
+<Target {...props} />
+`
+    )
+    writeFile(join(dist, 'icons', `${name}.svelte.d.ts`), declaration(doc))
+    indexJs.push(`export { default as ${component}, default as ${component}Icon } from './icons/${target}.svelte'`)
+    indexDts.push(`${doc}export declare const ${component}: IconComponent`, `${doc}export declare const ${component}Icon: IconComponent`)
   }
 
   writeFile(join(dist, 'index.js'), `${indexJs.join('\n')}\n`)
@@ -371,7 +457,13 @@ const icons = readDrawings()
 const metadata = readMetadata(icons)
 if (!problems.length) {
   buildCore(icons, metadata)
-  buildReact(icons, metadata)
+  const components = componentsOf(icons, metadata)
+  if (!problems.length) {
+    buildComponentPackage(REACT, components, reactNodes)
+    buildComponentPackage(VUE, components)
+    buildComponentPackage(SOLID, components)
+    buildSvelte(SVELTE, components)
+  }
 }
 if (!problems.length) {
   buildPreview(icons, '#1f1f1f', join(OUT, 'assets', 'preview-light.svg'))

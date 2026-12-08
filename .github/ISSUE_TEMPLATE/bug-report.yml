@@ -8,6 +8,9 @@ body:
       label: Package
       options:
         - '@wonder-design/icons-react'
+        - '@wonder-design/icons-vue'
+        - '@wonder-design/icons-svelte'
+        - '@wonder-design/icons-solid'
         - '@wonder-design/icons (path data)'
         - '@wonder-design/icons (SVG files)'
     validations:
@@ -36,4 +39,4 @@ body:
     attributes:
       label: Environment
       description: Framework and bundler with versions, browser.
-      placeholder: React version, bundler and browser, with versions
+      placeholder: React, Vue, Svelte or Solid version, bundler and browser, with versions

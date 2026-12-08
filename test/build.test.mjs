@@ -30,6 +30,17 @@ test('aliases are exported next to the icon, deprecated ones with a warning', as
   assert.match(types, /\/\*\* @deprecated Renamed to dot\. Use Dot\. \*\/\nexport declare const OldDot: WonderIcon/)
   assert.match(types, /\nexport declare const Spot: WonderIcon/)
 
+  for (const framework of ['vue', 'solid']) {
+    const icons = await import(new URL(`packages/icons-${framework}/dist/index.js`, out))
+    assert.equal(icons.OldDot, icons.Dot, framework)
+    assert.equal(icons.SpotIcon, icons.Dot, framework)
+    assert.match(readFileSync(new URL(`packages/icons-${framework}/dist/index.d.ts`, out), 'utf8'), /\/\*\* @deprecated Renamed to dot\. Use Dot\. \*\/\nexport declare const OldDot: WonderIcon/)
+  }
+  const svelteIndex = readFileSync(new URL('packages/icons-svelte/dist/index.js', out), 'utf8')
+  assert.match(svelteIndex, /export \{ default as OldDot, default as OldDotIcon \} from '\.\/icons\/dot\.svelte'/)
+  assert.match(readFileSync(new URL('packages/icons-svelte/dist/icons/old-dot.svelte', out), 'utf8'), /import Target from '\.\/dot\.svelte'/)
+  assert.match(readFileSync(new URL('packages/icons-svelte/dist/index.d.ts', out), 'utf8'), /\/\*\* @deprecated Renamed to dot\. Use Dot\. \*\/\nexport declare const OldDot: IconComponent/)
+
   const core = await import(new URL('packages/icons/dist/index.js', out))
   assert.deepEqual(core.iconAliases, { 'old-dot': 'dot', spot: 'dot' })
   assert.equal(core.getIconNode('old-dot', 16).size, 16)
