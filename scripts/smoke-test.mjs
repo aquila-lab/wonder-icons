@@ -17,17 +17,17 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Plus } from '@wonder/icons-react'
-import ChevronDown from '@wonder/icons-react/icons/chevron-down'
-import { getIconNode, iconNames } from '@wonder/icons'
-import catalog from '@wonder/icons/icons.json' with { type: 'json' }
+import { Plus } from '@wonder-design/icons-react'
+import ChevronDown from '@wonder-design/icons-react/icons/chevron-down'
+import { getIconNode, iconNames } from '@wonder-design/icons'
+import catalog from '@wonder-design/icons/icons.json' with { type: 'json' }
 
 const require = createRequire(import.meta.url)
 assert.match(renderToStaticMarkup(createElement(Plus, { size: 16 })), /viewBox="0 0 16 16"/)
 assert.match(renderToStaticMarkup(createElement(ChevronDown)), /viewBox="0 0 24 24"/)
 assert.equal(getIconNode('plus', 20).size, 20)
 assert.equal(Object.keys(catalog.icons).length, iconNames.length)
-assert.match(readFileSync(require.resolve('@wonder/icons/icons/16/plus.svg'), 'utf8'), /viewBox="0 0 16 16"/)
+assert.match(readFileSync(require.resolve('@wonder-design/icons/icons/16/plus.svg'), 'utf8'), /viewBox="0 0 16 16"/)
 console.log('Packed packages work with React ' + (await import('react')).version + ': ' + iconNames.length + ' icons.')
 `
 

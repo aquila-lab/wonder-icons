@@ -1,13 +1,13 @@
-# @wonder/icons-react
+# @wonder-design/icons-react
 
-Wonder's 342 interface icons as React components. Each icon is drawn separately at 16, 20 and 24px instead of scaled, and `size` picks the closest drawing.
+Wonder's 328 interface icons as React components. Each icon is drawn separately at 16, 20 and 24px instead of scaled, and `size` picks the closest drawing.
 
 ```sh
-npm install @wonder/icons-react
+npm install @wonder-design/icons-react
 ```
 
 ```jsx
-import { Plus } from '@wonder/icons-react'
+import { Plus } from '@wonder-design/icons-react'
 
 <Plus size={16} />
 ```

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import * as icons from '@wonder/icons-react'
-import ChevronDownDefault from '@wonder/icons-react/icons/chevron-down'
+import * as icons from '@wonder-design/icons-react'
+import ChevronDownDefault from '@wonder-design/icons-react/icons/chevron-down'
 
 const render = (Icon, props) => renderToStaticMarkup(createElement(Icon, props))
 
@@ -11,11 +11,11 @@ test('uses the drawing made for the requested size', () => {
   assert.match(render(icons.Plus, { size: 16 }), /width="16" height="16" viewBox="0 0 16 16"/)
   assert.match(render(icons.Plus, { size: 20 }), /viewBox="0 0 20 20"/)
   assert.match(render(icons.Plus), /width="24" height="24" viewBox="0 0 24 24"/)
-  assert.match(render(icons.Plus, { size: 12 }), /viewBox="0 0 12 12"/)
 })
 
 test('an undrawn size uses the closest drawing, the larger one on a tie', () => {
   assert.match(render(icons.Plus, { size: 18 }), /width="18" height="18" viewBox="0 0 20 20"/)
+  assert.match(render(icons.Plus, { size: 12 }), /width="12" height="12" viewBox="0 0 16 16"/)
   assert.match(render(icons.Plus, { size: 32 }), /viewBox="0 0 24 24"/)
   assert.match(render(icons.Plus, { size: '16px' }), /viewBox="0 0 16 16"/)
   assert.match(render(icons.Plus, { size: '1.5rem' }), /width="1.5rem" height="1.5rem" viewBox="0 0 24 24"/)
@@ -47,7 +47,7 @@ test('every icon renders without React warnings, with an alias and a deep import
   console.error = (...args) => errors.push(args.join(' '))
   try {
     const components = Object.entries(icons).filter(([name]) => name !== 'createWonderIcon' && !name.endsWith('Icon'))
-    assert.equal(components.length, 342)
+    assert.equal(components.length, 328)
     for (const [name, Icon] of components) {
       assert.equal(icons[`${name}Icon`], Icon, `${name}Icon alias`)
       for (const size of [12, 16, 20, 24]) assert.match(render(Icon, { size }), /<svg/)

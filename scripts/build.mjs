@@ -23,7 +23,7 @@ const REACT_PKG = join(OUT, 'packages', 'icons-react')
 const CORE_SRC = join(REPO, 'packages', 'icons', 'src')
 const REACT_SRC = join(REPO, 'packages', 'icons-react', 'src')
 
-const SIZES = [12, 16, 20, 24]
+const SIZES = [16, 20, 24]
 const REQUIRED_SIZES = [16, 20, 24]
 const SHAPES = new Set(['path', 'circle', 'rect', 'ellipse', 'line', 'polyline', 'polygon'])
 const NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/
@@ -78,6 +78,13 @@ function parseSvg(text, file, size, { checkPaint }) {
 
 function readDrawings() {
   const icons = new Map()
+  let folders = []
+  try {
+    folders = readdirSync(join(SOURCE, 'icons'))
+  } catch {}
+  for (const folder of folders) {
+    if (!folder.startsWith('.') && !SIZES.includes(Number(folder))) report(join(SOURCE, 'icons', folder), `is not a drawing size; icons are drawn at ${SIZES.join(', ')}px`)
+  }
   for (const size of SIZES) {
     let files
     try {
