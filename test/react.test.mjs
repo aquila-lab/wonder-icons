@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import * as icons from '@aquila-lab/wonder-icons-react'
-import ChevronDownDefault from '@aquila-lab/wonder-icons-react/icons/chevron-down'
+import * as icons from '@wonder-design/wonder-icons-react'
+import ChevronDownDefault from '@wonder-design/wonder-icons-react/icons/chevron-down'
 
 const render = (Icon, props) => renderToStaticMarkup(createElement(Icon, props))
 

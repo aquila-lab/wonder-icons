@@ -70,17 +70,16 @@ Releases run from [`.github/workflows/release.yml`](.github/workflows/release.ym
 1. Changesets merged into `master` open or update a **Version Packages** pull request, which bumps both packages to one shared version and writes the changelogs.
 2. Merging that pull request publishes the new versions to npm through [trusted publishing](https://docs.npmjs.com/trusted-publishers). No npm token is stored, and npm attaches provenance to every release.
 
-Before the first release, someone with access to the `aquila-lab` npm organisation sets it up once:
+Before the first release, someone with access to the `wonder-design` npm organisation, which owns the `@wonder-design` scope, sets it up once:
 
-1. **Make sure the `aquila-lab` organisation exists on npmjs.com** and you can publish to it: it owns the `@aquila-lab` scope.
-2. **Make the repository public.** npm only generates provenance for public repositories.
-3. **Publish 0.1.0 by hand**, because a trusted publisher is configured on an existing package: run `npm run build`, then `npm publish --access public` in `packages/icons` and in `packages/icons-react`.
-4. **Connect each package on npmjs.com** under *Settings → Trusted publishing → GitHub Actions*:
-   - organisation `aquila-lab`, repository `wonder-icons`, workflow `release.yml`, environment `npm`;
+1. **Make the repository public.** npm only generates provenance for public repositories.
+2. **Publish 0.1.0 by hand**, because a trusted publisher is configured on an existing package: run `npm run build`, then `npm publish --access public` in `packages/icons` and in `packages/icons-react`.
+3. **Connect each package on npmjs.com** under *Settings → Trusted publishing → GitHub Actions*:
+   - GitHub organisation `aquila-lab`, repository `wonder-icons`, workflow `release.yml`, environment `npm`;
    - allow `npm publish` (new connections only allow staged publishing by default);
    - the first publish through the connection must happen within 2 days, or it expires.
-5. **Turn publishing on** by setting the repository variable `NPM_PUBLISH` to `true` (*Settings → Secrets and variables → Actions → Variables*).
-6. Optionally, add required reviewers to the `npm` environment so every publish waits for a person.
+4. **Turn publishing on** by setting the repository variable `NPM_PUBLISH` to `true` (*Settings → Secrets and variables → Actions → Variables*).
+5. Optionally, add required reviewers to the `npm` environment so every publish waits for a person.
 
 ## Code of conduct
 

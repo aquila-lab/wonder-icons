@@ -4,13 +4,13 @@
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { test } from 'node:test'
-import * as core from '@aquila-lab/wonder-icons'
-import * as react from '@aquila-lab/wonder-icons-react'
+import * as core from '@wonder-design/wonder-icons'
+import * as react from '@wonder-design/wonder-icons-react'
 
 const file = new URL('./exports.json', import.meta.url)
 const current = {
-  '@aquila-lab/wonder-icons': Object.keys(core).sort(),
-  '@aquila-lab/wonder-icons-react': Object.keys(react).sort()
+  '@wonder-design/wonder-icons': Object.keys(core).sort(),
+  '@wonder-design/wonder-icons-react': Object.keys(react).sort()
 }
 if (process.env.UPDATE_EXPORTS) writeFileSync(file, `${JSON.stringify(current, null, 2)}\n`)
 const recorded = JSON.parse(readFileSync(file, 'utf8'))

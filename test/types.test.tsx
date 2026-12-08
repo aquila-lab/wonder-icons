@@ -1,8 +1,8 @@
 // Compiled with tsc, never run: checks the published type declarations.
 import { createRef } from 'react'
-import { createWonderIcon, Pin, Plus, PlusIcon, type WonderIconProps } from '@aquila-lab/wonder-icons-react'
-import ChevronDown, { ChevronDownIcon } from '@aquila-lab/wonder-icons-react/icons/chevron-down'
-import { getIconNode, type IconName, iconNodes } from '@aquila-lab/wonder-icons'
+import { createWonderIcon, Pin, Plus, PlusIcon, type WonderIconProps } from '@wonder-design/wonder-icons-react'
+import ChevronDown, { ChevronDownIcon } from '@wonder-design/wonder-icons-react/icons/chevron-down'
+import { getIconNode, type IconName, iconNodes } from '@wonder-design/wonder-icons'
 
 const ref = createRef<SVGSVGElement>()
 const props: WonderIconProps = { size: 20, color: 'red', title: 'Add', className: 'icon', onClick: () => {} }

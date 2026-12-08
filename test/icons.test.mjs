@@ -3,9 +3,9 @@ import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
-import { getIconNode, iconNames, iconNodes, iconSizes } from '@aquila-lab/wonder-icons'
+import { getIconNode, iconNames, iconNodes, iconSizes } from '@wonder-design/wonder-icons'
 
-const packageRoot = dirname(createRequire(import.meta.url).resolve('@aquila-lab/wonder-icons/package.json'))
+const packageRoot = dirname(createRequire(import.meta.url).resolve('@wonder-design/wonder-icons/package.json'))
 
 test('lists every icon with its drawings', () => {
   assert.equal(iconNames.length, 328)

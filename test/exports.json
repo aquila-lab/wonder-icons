@@ -1,5 +1,5 @@
 {
-  "@aquila-lab/wonder-icons": [
+  "@wonder-design/wonder-icons": [
     "getIconNode",
     "iconAliases",
     "iconNames",
@@ -7,7 +7,7 @@
     "iconSizes",
     "nearestIconSize"
   ],
-  "@aquila-lab/wonder-icons-react": [
+  "@wonder-design/wonder-icons-react": [
     "AbsoluteFlexColumn",
     "AbsoluteFlexColumnBottomCenter",
     "AbsoluteFlexColumnBottomCenterIcon",
