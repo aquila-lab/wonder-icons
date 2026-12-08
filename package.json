@@ -14,6 +14,10 @@
     "lint:packages": "publint --strict packages/icons && publint --strict packages/icons-react && publint --strict packages/icons-vue && publint --strict packages/icons-svelte && publint --strict packages/icons-solid && attw --pack packages/icons --profile esm-only && attw --pack packages/icons-react --profile esm-only && attw --pack packages/icons-vue --profile esm-only && attw --pack packages/icons-svelte --profile esm-only && attw --pack packages/icons-solid --profile esm-only",
     "test:pack": "node scripts/smoke-test.mjs",
     "check": "npm run build && npm test && npm run lint:packages",
+    "release": "node scripts/release.mjs",
+    "release:patch": "node scripts/release.mjs patch",
+    "release:minor": "node scripts/release.mjs minor",
+    "release:major": "node scripts/release.mjs major",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "test:update-exports": "UPDATE_EXPORTS=1 node --test test/exports.test.mjs"
