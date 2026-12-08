@@ -1,6 +1,6 @@
 {
   "name": "@wonder-design/icons-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Wonder's icons as React components, each drawn separately for 16, 20 and 24px instead of scaled.",
   "license": "MIT",
   "author": "Aquila Labs, Inc. (Wonder)",
@@ -11,7 +11,14 @@
     "directory": "packages/icons-react"
   },
   "bugs": "https://github.com/aquila-lab/wonder-icons/issues",
-  "keywords": ["icons", "react", "svg", "wonder", "pixel-perfect", "design-system"],
+  "keywords": [
+    "icons",
+    "react",
+    "svg",
+    "wonder",
+    "pixel-perfect",
+    "design-system"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -25,7 +32,9 @@
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "peerDependencies": {
     "react": ">=18"
   },
