@@ -9,6 +9,8 @@ npm install @wonder-design/icons
 - SVG files: `@wonder-design/icons/icons/<size>/<name>.svg`
 - Path data: `getIconNode('plus', 16)` returns `{ size, nodes }`, with the closest drawing for any size.
 
+Browse every icon at [wonder.design/icons](https://wonder.design/icons).
+
 Docs, the full icon preview and the React, Vue, Svelte and Solid packages: [github.com/aquila-lab/wonder-icons](https://github.com/aquila-lab/wonder-icons).
 
 MIT © Aquila Labs, Inc. (Wonder)
