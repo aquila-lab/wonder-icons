@@ -1,6 +1,6 @@
 # Wonder Icons
 
-The 328 interface icons from [Wonder](https://wonder.so). Most icons are scaled from one drawing; these aren't. Each was drawn separately at **16, 20 and 24px**, so lines land on the pixel grid at the sizes you actually use.
+The 328 interface icons from [Wonder](https://wonder.so). Most icons are scaled from one drawing; these aren't. Each was drawn separately at **16, 20 and 24px**, so lines land on the pixel grid at the sizes you actually use. Browse them all at [wonder.design/icons](https://wonder.design/icons).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dark.svg">

@@ -12,6 +12,8 @@ import { Plus } from '@wonder-design/icons-solid'
 <Plus size={16} />
 ```
 
+Browse every icon at [wonder.design/icons](https://wonder.design/icons).
+
 Docs, the full icon preview and the packages for other frameworks: [github.com/aquila-lab/wonder-icons](https://github.com/aquila-lab/wonder-icons).
 
 MIT © Aquila Labs, Inc. (Wonder)
