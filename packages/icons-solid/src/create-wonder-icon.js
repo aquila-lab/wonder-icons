@@ -1,5 +1,5 @@
 import { createComponent, createRenderEffect, mergeProps, splitProps } from 'solid-js'
-import { Dynamic, getNextElement, isServer } from 'solid-js/web'
+import { Dynamic, getNextElement, isServer, ssrElement } from 'solid-js/web'
 import { nearestIconSize } from './nearest-icon-size.js'
 
 const PIXELS = /^\d+(\.\d+)?(px)?$/
@@ -19,12 +19,8 @@ const SVG_NAMESPACE = 'http://www.w3.org/2000/svg'
 // (or picked up from the server-rendered markup while hydrating).
 function SvgTitle(props) {
   if (isServer) {
-    return createComponent(Dynamic, {
-      component: 'title',
-      get children() {
-        return props.children
-      }
-    })
+    // Match getNextElement's hydration key without an extra component context.
+    return ssrElement('title', props, undefined, true)
   }
   const title = getNextElement(() => document.createElementNS(SVG_NAMESPACE, 'title'))
   createRenderEffect(() => {
