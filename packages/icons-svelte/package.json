@@ -1,0 +1,48 @@
+{
+  "name": "@wonder-design/icons-svelte",
+  "version": "0.1.0",
+  "description": "Wonder's icons as Svelte 5 components, each drawn separately for 16, 20 and 24px instead of scaled.",
+  "license": "MIT",
+  "author": "Aquila Labs, Inc. (Wonder)",
+  "homepage": "https://github.com/aquila-lab/wonder-icons#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aquila-lab/wonder-icons.git",
+    "directory": "packages/icons-svelte"
+  },
+  "bugs": "https://github.com/aquila-lab/wonder-icons/issues",
+  "keywords": [
+    "icons",
+    "svelte",
+    "svg",
+    "wonder",
+    "pixel-perfect",
+    "design-system",
+    "svelte5"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "svelte": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.svelte.d.ts",
+      "svelte": "./dist/icons/*.svelte",
+      "default": "./dist/icons/*.svelte"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "svelte": ">=5"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

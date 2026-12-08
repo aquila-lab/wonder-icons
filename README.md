@@ -13,6 +13,9 @@ The 328 interface icons from [Wonder](https://wonder.so). Most icons are scaled 
 |---|---|
 | [`@wonder-design/icons`](packages/icons) | SVG files and framework-free path data, for any stack |
 | [`@wonder-design/icons-react`](packages/icons-react) | React components |
+| [`@wonder-design/icons-vue`](packages/icons-vue) | Vue 3 components |
+| [`@wonder-design/icons-svelte`](packages/icons-svelte) | Svelte 5 components |
+| [`@wonder-design/icons-solid`](packages/icons-solid) | Solid components |
 
 ## React
 
@@ -33,6 +36,45 @@ import { Plus, ChevronDown } from '@wonder-design/icons-react'
 Every component also has an `…Icon` alias (`PlusIcon`) for names that clash with your own, and passes other props (`className`, `onClick`, `style`, `ref` …) to the `<svg>`. Import one file directly with `@wonder-design/icons-react/icons/chevron-down`.
 
 Sizes in other units (`"1em"`, `"1.5rem"`) use the 24px drawing.
+
+## Vue, Svelte and Solid
+
+The same components, with the same `size`, `color` and `title` props, `…Icon` aliases and one-file imports (`@wonder-design/icons-vue/icons/chevron-down`). Other attributes (`class`, `style`, event handlers …) go to the `<svg>`.
+
+```sh
+npm install @wonder-design/icons-vue      # Vue 3.3 or later
+npm install @wonder-design/icons-svelte   # Svelte 5
+npm install @wonder-design/icons-solid    # Solid 1.8 or later
+```
+
+```vue
+<script setup>
+import { Plus, ChevronDown } from '@wonder-design/icons-vue'
+</script>
+
+<template>
+  <Plus :size="16" />
+  <ChevronDown :size="18" title="Open" />
+</template>
+```
+
+```svelte
+<script>
+  import { Plus, ChevronDown } from '@wonder-design/icons-svelte'
+</script>
+
+<Plus size={16} />
+<ChevronDown size={18} title="Open" />
+```
+
+```jsx
+import { Plus, ChevronDown } from '@wonder-design/icons-solid'
+
+<Plus size={16} />
+<ChevronDown size={18} title="Open" />
+```
+
+The Svelte package ships `.svelte` components for your bundler to compile, as SvelteKit and `@sveltejs/vite-plugin-svelte` do. Its one-file imports have a default export only.
 
 ## Any other stack
 
@@ -72,7 +114,10 @@ icons/<size>/<name>.svg   the drawings, the only hand-edited icon files
 metadata/<name>.json      categories, tags and old names (icon.schema.json)
 packages/icons            @wonder-design/icons, generated
 packages/icons-react      @wonder-design/icons-react, generated
-scripts/build.mjs         checks the sources, runs SVGO, generates both packages
+packages/icons-vue        @wonder-design/icons-vue, generated
+packages/icons-svelte     @wonder-design/icons-svelte, generated
+packages/icons-solid      @wonder-design/icons-solid, generated
+scripts/build.mjs         checks the sources, runs SVGO, generates every package
 ```
 
 ## License

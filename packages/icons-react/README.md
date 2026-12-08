@@ -12,6 +12,6 @@ import { Plus } from '@wonder-design/icons-react'
 <Plus size={16} />
 ```
 
-Docs, the full icon preview and the framework-free package: [github.com/aquila-lab/wonder-icons](https://github.com/aquila-lab/wonder-icons).
+Docs, the full icon preview and the packages for other frameworks: [github.com/aquila-lab/wonder-icons](https://github.com/aquila-lab/wonder-icons).
 
 MIT © Aquila Labs, Inc. (Wonder)

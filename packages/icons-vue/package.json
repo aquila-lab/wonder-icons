@@ -1,0 +1,45 @@
+{
+  "name": "@wonder-design/icons-vue",
+  "version": "0.1.0",
+  "description": "Wonder's icons as Vue components, each drawn separately for 16, 20 and 24px instead of scaled.",
+  "license": "MIT",
+  "author": "Aquila Labs, Inc. (Wonder)",
+  "homepage": "https://github.com/aquila-lab/wonder-icons#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aquila-lab/wonder-icons.git",
+    "directory": "packages/icons-vue"
+  },
+  "bugs": "https://github.com/aquila-lab/wonder-icons/issues",
+  "keywords": [
+    "icons",
+    "vue",
+    "svg",
+    "wonder",
+    "pixel-perfect",
+    "design-system",
+    "vue3"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "default": "./dist/icons/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "vue": ">=3.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
