@@ -1,5 +1,5 @@
 {
-  "name": "@wonder-design/wonder-icons",
+  "name": "@wonder-design/icons",
   "version": "0.1.0",
   "description": "Wonder's icons as plain SVG files and framework-free path data, each drawn separately for 16, 20 and 24px.",
   "license": "MIT",

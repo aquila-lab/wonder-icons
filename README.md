@@ -11,17 +11,17 @@ The 328 interface icons from [Wonder](https://wonder.so). Most icons are scaled 
 
 | Package | For |
 |---|---|
-| [`@wonder-design/wonder-icons`](packages/icons) | SVG files and framework-free path data, for any stack |
-| [`@wonder-design/wonder-icons-react`](packages/icons-react) | React components |
+| [`@wonder-design/icons`](packages/icons) | SVG files and framework-free path data, for any stack |
+| [`@wonder-design/icons-react`](packages/icons-react) | React components |
 
 ## React
 
 ```sh
-npm install @wonder-design/wonder-icons-react
+npm install @wonder-design/icons-react
 ```
 
 ```jsx
-import { Plus, ChevronDown } from '@wonder-design/wonder-icons-react'
+import { Plus, ChevronDown } from '@wonder-design/icons-react'
 
 <Plus />                        // 24px drawing
 <Plus size={16} />              // 16px drawing, not a shrunk 24
@@ -30,26 +30,26 @@ import { Plus, ChevronDown } from '@wonder-design/wonder-icons-react'
 <Plus title="Add" />            // named for screen readers; hidden without one
 ```
 
-Every component also has an `…Icon` alias (`PlusIcon`) for names that clash with your own, and passes other props (`className`, `onClick`, `style`, `ref` …) to the `<svg>`. Import one file directly with `@wonder-design/wonder-icons-react/icons/chevron-down`.
+Every component also has an `…Icon` alias (`PlusIcon`) for names that clash with your own, and passes other props (`className`, `onClick`, `style`, `ref` …) to the `<svg>`. Import one file directly with `@wonder-design/icons-react/icons/chevron-down`.
 
 Sizes in other units (`"1em"`, `"1.5rem"`) use the 24px drawing.
 
 ## Any other stack
 
 ```sh
-npm install @wonder-design/wonder-icons
+npm install @wonder-design/icons
 ```
 
-- SVG files: `@wonder-design/wonder-icons/icons/<size>/<name>.svg`, e.g. `icons/16/plus.svg`.
+- SVG files: `@wonder-design/icons/icons/<size>/<name>.svg`, e.g. `icons/16/plus.svg`.
 - Path data: `getIconNode('plus', 16)` returns the drawing for that size as `[element, attributes]` pairs, ready for any renderer.
 
 ```js
-import { getIconNode, iconNames } from '@wonder-design/wonder-icons'
+import { getIconNode, iconNames } from '@wonder-design/icons'
 
 const { size, nodes } = getIconNode('chevron-down', 18) // size: 20
 ```
 
-- Search data: `@wonder-design/wonder-icons/icons.json` lists every icon's categories, tags, drawn sizes and other names, for building an icon picker.
+- Search data: `@wonder-design/icons/icons.json` lists every icon's categories, tags, drawn sizes and other names, for building an icon picker.
 
 ## Renamed icons
 
@@ -70,8 +70,8 @@ Icon requests, bug reports and fixes are welcome. [CONTRIBUTING.md](CONTRIBUTING
 ```
 icons/<size>/<name>.svg   the drawings, the only hand-edited icon files
 metadata/<name>.json      categories, tags and old names (icon.schema.json)
-packages/icons            @wonder-design/wonder-icons, generated
-packages/icons-react      @wonder-design/wonder-icons-react, generated
+packages/icons            @wonder-design/icons, generated
+packages/icons-react      @wonder-design/icons-react, generated
 scripts/build.mjs         checks the sources, runs SVGO, generates both packages
 ```
 

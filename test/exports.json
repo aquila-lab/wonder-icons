@@ -1,5 +1,5 @@
 {
-  "@wonder-design/wonder-icons": [
+  "@wonder-design/icons": [
     "getIconNode",
     "iconAliases",
     "iconNames",
@@ -7,7 +7,7 @@
     "iconSizes",
     "nearestIconSize"
   ],
-  "@wonder-design/wonder-icons-react": [
+  "@wonder-design/icons-react": [
     "AbsoluteFlexColumn",
     "AbsoluteFlexColumnBottomCenter",
     "AbsoluteFlexColumnBottomCenterIcon",

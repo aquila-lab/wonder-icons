@@ -7,9 +7,9 @@ body:
     attributes:
       label: Package
       options:
-        - '@wonder-design/wonder-icons-react'
-        - '@wonder-design/wonder-icons (path data)'
-        - '@wonder-design/wonder-icons (SVG files)'
+        - '@wonder-design/icons-react'
+        - '@wonder-design/icons (path data)'
+        - '@wonder-design/icons (SVG files)'
     validations:
       required: true
   - type: input

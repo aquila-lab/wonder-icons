@@ -1,5 +1,5 @@
 {
-  "name": "@wonder-design/wonder-icons-react",
+  "name": "@wonder-design/icons-react",
   "version": "0.1.0",
   "description": "Wonder's icons as React components, each drawn separately for 16, 20 and 24px instead of scaled.",
   "license": "MIT",
