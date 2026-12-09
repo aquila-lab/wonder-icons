@@ -42,7 +42,7 @@ test('passes colour, class and SVG attributes through', () => {
 
 test('every icon renders, with an alias and a deep import', () => {
   const components = Object.entries(icons).filter(([name]) => name !== 'WonderIcon' && !name.endsWith('Icon'))
-  assert.equal(components.length, 328)
+  assert.equal(components.length, 333)
   for (const [name, Icon] of components) {
     assert.equal(icons[`${name}Icon`], Icon, `${name}Icon alias`)
     for (const size of [16, 20, 24]) assert.match(render(Icon, { size }), /<svg/)
