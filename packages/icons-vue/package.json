@@ -1,6 +1,6 @@
 {
   "name": "@wonder-design/icons-vue",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Wonder's icons as Vue components, each drawn separately for 16, 20 and 24px instead of scaled.",
   "license": "MIT",
   "author": "Aquila Labs, Inc. (Wonder)",
