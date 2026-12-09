@@ -1,5 +1,11 @@
 # Wonder Icons
 
+[![@wonder-design/icons on npm](https://img.shields.io/npm/v/@wonder-design/icons?label=icons)](https://www.npmjs.com/package/@wonder-design/icons)
+[![@wonder-design/icons-react on npm](https://img.shields.io/npm/v/@wonder-design/icons-react?label=react)](https://www.npmjs.com/package/@wonder-design/icons-react)
+[![@wonder-design/icons-vue on npm](https://img.shields.io/npm/v/@wonder-design/icons-vue?label=vue)](https://www.npmjs.com/package/@wonder-design/icons-vue)
+[![@wonder-design/icons-svelte on npm](https://img.shields.io/npm/v/@wonder-design/icons-svelte?label=svelte)](https://www.npmjs.com/package/@wonder-design/icons-svelte)
+[![@wonder-design/icons-solid on npm](https://img.shields.io/npm/v/@wonder-design/icons-solid?label=solid)](https://www.npmjs.com/package/@wonder-design/icons-solid)
+
 The 328 interface icons from [Wonder](https://wonder.so). Most icons are scaled from one drawing; these aren't. Each was drawn separately at **16, 20 and 24px**, so lines land on the pixel grid at the sizes you actually use. Browse them all at [wonder.design/icons](https://wonder.design/icons).
 
 <picture>
@@ -11,11 +17,11 @@ The 328 interface icons from [Wonder](https://wonder.so). Most icons are scaled 
 
 | Package | For |
 |---|---|
-| [`@wonder-design/icons`](packages/icons) | SVG files and framework-free path data, for any stack |
-| [`@wonder-design/icons-react`](packages/icons-react) | React components |
-| [`@wonder-design/icons-vue`](packages/icons-vue) | Vue 3 components |
-| [`@wonder-design/icons-svelte`](packages/icons-svelte) | Svelte 5 components |
-| [`@wonder-design/icons-solid`](packages/icons-solid) | Solid components |
+| [`@wonder-design/icons`](https://www.npmjs.com/package/@wonder-design/icons) | SVG files and framework-free path data, for any stack |
+| [`@wonder-design/icons-react`](https://www.npmjs.com/package/@wonder-design/icons-react) | React components |
+| [`@wonder-design/icons-vue`](https://www.npmjs.com/package/@wonder-design/icons-vue) | Vue 3 components |
+| [`@wonder-design/icons-svelte`](https://www.npmjs.com/package/@wonder-design/icons-svelte) | Svelte 5 components |
+| [`@wonder-design/icons-solid`](https://www.npmjs.com/package/@wonder-design/icons-solid) | Solid components |
 
 ## React
 
