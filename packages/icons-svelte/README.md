@@ -1,5 +1,7 @@
 # @wonder-design/icons-svelte
 
+[![@wonder-design/icons-svelte on npm](https://img.shields.io/npm/v/@wonder-design/icons-svelte?label=npm)](https://www.npmjs.com/package/@wonder-design/icons-svelte)
+
 Wonder's 328 interface icons as Svelte 5 components. Each icon is drawn separately at 16, 20 and 24px instead of scaled, and `size` picks the closest drawing.
 
 ```sh
