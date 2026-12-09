@@ -42,7 +42,7 @@ test('every icon renders without Vue warnings, with an alias and a deep import',
   console.warn = (...args) => warnings.push(args.join(' '))
   try {
     const components = Object.entries(icons).filter(([name]) => name !== 'createWonderIcon' && !name.endsWith('Icon'))
-    assert.equal(components.length, 328)
+    assert.equal(components.length, 333)
     for (const [name, Icon] of components) {
       assert.equal(icons[`${name}Icon`], Icon, `${name}Icon alias`)
       for (const size of [16, 20, 24]) assert.match(await render(Icon, { size }), /<svg/)

@@ -8,7 +8,7 @@ import { getIconNode, iconNames, iconNodes, iconSizes } from '@wonder-design/ico
 const packageRoot = dirname(createRequire(import.meta.url).resolve('@wonder-design/icons/package.json'))
 
 test('lists every icon with its drawings', () => {
-  assert.equal(iconNames.length, 328)
+  assert.equal(iconNames.length, 333)
   assert.deepEqual(iconSizes, [16, 20, 24])
   assert.deepEqual(Object.keys(iconNodes.plus), ['16', '20', '24'])
 })

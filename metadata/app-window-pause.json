@@ -1,0 +1,11 @@
+{
+  "$schema": "../icon.schema.json",
+  "categories": [
+    "development"
+  ],
+  "tags": [
+    "preview",
+    "stopped",
+    "paused"
+  ]
+}
