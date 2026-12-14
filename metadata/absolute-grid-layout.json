@@ -1,0 +1,12 @@
+{
+  "$schema": "../icon.schema.json",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "css",
+    "columns",
+    "rows",
+    "position"
+  ]
+}
