@@ -2,5 +2,9 @@
   "$schema": "../icon.schema.json",
   "categories": [
     "development"
+  ],
+  "tags": [
+    "preview",
+    "select"
   ]
 }
