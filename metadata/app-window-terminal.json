@@ -1,0 +1,12 @@
+{
+  "$schema": "../icon.schema.json",
+  "categories": [
+    "development"
+  ],
+  "tags": [
+    "preview",
+    "waiting",
+    "prompt",
+    "command line"
+  ]
+}
