@@ -1,0 +1,12 @@
+{
+  "$schema": "../icon.schema.json",
+  "categories": [
+    "design-tools"
+  ],
+  "tags": [
+    "selection",
+    "clear",
+    "unselect",
+    "none"
+  ]
+}
