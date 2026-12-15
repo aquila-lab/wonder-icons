@@ -1,0 +1,11 @@
+{
+  "$schema": "../icon.schema.json",
+  "categories": [
+    "text"
+  ],
+  "tags": [
+    "strong",
+    "weight",
+    "format"
+  ]
+}

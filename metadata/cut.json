@@ -1,0 +1,10 @@
+{
+  "$schema": "../icon.schema.json",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "scissors",
+    "clipboard"
+  ]
+}
