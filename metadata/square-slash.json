@@ -1,0 +1,12 @@
+{
+  "$schema": "../icon.schema.json",
+  "categories": [
+    "style"
+  ],
+  "tags": [
+    "remove fill",
+    "no fill",
+    "none",
+    "empty"
+  ]
+}

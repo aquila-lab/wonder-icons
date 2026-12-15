@@ -1,0 +1,13 @@
+{
+  "$schema": "../icon.schema.json",
+  "categories": [
+    "objects"
+  ],
+  "tags": [
+    "reset image size",
+    "original size",
+    "natural size",
+    "picture",
+    "restore"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../icon.schema.json",
+  "categories": [
+    "design-tools"
+  ],
+  "tags": [
+    "clip",
+    "clipping mask"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "../icon.schema.json",
+  "categories": [
+    "actions"
+  ],
+  "tags": [
+    "back",
+    "revert",
+    "history",
+    "arrow"
+  ]
+}
