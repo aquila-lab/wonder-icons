@@ -6,7 +6,7 @@
 [![@wonder-design/icons-svelte on npm](https://img.shields.io/npm/v/@wonder-design/icons-svelte?label=svelte)](https://www.npmjs.com/package/@wonder-design/icons-svelte)
 [![@wonder-design/icons-solid on npm](https://img.shields.io/npm/v/@wonder-design/icons-solid?label=solid)](https://www.npmjs.com/package/@wonder-design/icons-solid)
 
-The 328 interface icons from [Wonder](https://wonder.so). Most icons are scaled from one drawing; these aren't. Each was drawn separately at **16, 20 and 24px**, so lines land on the pixel grid at the sizes you actually use. Browse them all at [wonder.design/icons](https://wonder.design/icons).
+The 350 interface icons from [Wonder](https://wonder.so). Most icons are scaled from one drawing; these aren't. Each was drawn separately at **16, 20 and 24px**, so lines land on the pixel grid at the sizes you actually use. Browse them all at [wonder.design/icons](https://wonder.design/icons).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dark.svg">
